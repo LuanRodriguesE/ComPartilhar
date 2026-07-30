@@ -1,0 +1,162 @@
+﻿
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/doador.css" />
+}
+
+<style>
+.hero-banner {
+  position: relative;
+  /* altura pode variar conforme necessidade */
+}
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0,0,0,0.8); /* sobreposição escura */
+}
+
+</style>
+
+
+
+<main class="bg-body-tertiary"> 
+    <partial name="_HeaderUsuarios" />
+
+    <section class="hero-banner text-white d-flex align-items-center" style="background: url('@Url.Content("~/img/banner.jpg")') center /cover no-repeat; height: 250px;">
+    </section>
+
+    <div class="container py-4">
+        <div class="d-flex flex-wrap align-items-center gap-3">
+
+            <!-- imagem do estabelecimento-->
+            <div class="d-flex flex-column gap-0">
+                <h3 class="fw-semibold mb-0">
+
+                    Bem-vindo, <span class="text-success">@Model.NomeEstabelecimento</span> <i class="bi bi-star-fill text-warning"></i>
+                    
+                </h3>
+                
+            </div>         
+            <!-- NOTA do estabelecimento-->
+            <a href="#" class="text-primary fw-medium text-decoration-none">ver avaliações</a>
+        </div>
+
+        <!-- Seção Menu-->
+        <section class="py-5">
+            <div class="container">
+                <div class="row justify-content-center g-4">
+
+                    <div class="col-md-3">
+                        <a asp-controller="Doacoes" asp-action="Create" class="menu-card card-blue">
+                            <div class="icon">
+                                <img src="~/img/icon-plus.png" />
+                            </div>
+                            <h5>Nova doação</h5>
+                            <p>Cadastrar nova doação</p>
+                        </a>
+                    </div>
+
+                    <div class="col-md-3">
+                        <a asp-controller="Doadores" asp-action="MinhasMetricas" class="menu-card card-purple">
+                            <div class="icon">
+                                <img src="~/img/icon-dashboard.png" />
+                            </div>
+                            <h5>Métricas</h5>
+                            <p>Ver estatísticas</p>
+                        </a>
+                    </div>
+
+                    <div class="col-md-3">
+                        <a asp-controller="Doadores" asp-action="MinhasDoacoes" class="menu-card card-blue">
+                            <div class="icon">
+                                <img src="~/img/icon-lista.png" />
+                            </div>
+                            <h5>Minhas Doações</h5>
+                            <p>Ver histórico</p>
+                        </a>
+                    </div>
+
+                    <div class="col-md-3">
+                        <a href="/Doadores/Edit/@ViewBag.DoadorId" class="menu-card card-gray">
+                            <div class="icon">
+                                <img src="~/img/icon-user.png" />
+                            </div>
+                            <h5>Perfil</h5>
+                            <p>Editar informações</p>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção últimas doações-->
+        <section>
+            <div class="bg-light rounded-4 p-4 shadow-sm">
+                <div class="container">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-semibold mb-0"">Últimas Doações agendadas</h5>
+                        <a asp-action="MinhasDoacoes" class="text-primary fw-medium text-decoration-none">Ver todas</a>
+                    </div>
+                    <div class="container mt-5">
+                        <div class="d-flex flex-column">
+
+                            @if (ViewBag.DoacoesAgendadas != null && ((IEnumerable<object>)ViewBag.DoacoesAgendadas).Cast<object>().Count() > 0)
+                            {
+                                <!-- Card -->
+                                @foreach (var doacao in @ViewBag.DoacoesAgendadas)
+                                {
+                                    <!-- <div> @doacao.Status</div> -->
+                                    <!-- Card 1 -->
+                                    <div class="donation-card">
+                                        <img src="#" alt="Croissant" class="img-fluid rounded" width="80">
+                                        <div class="donation-info">
+                                            <h5>@doacao.Titulo <span class="badge-status badge-@(doacao.Status.ToString().ToLower())">@doacao.Status</span></h5>
+                                            <p class="mb-1 text-muted">@doacao.Descricao</p>
+                                            <div class="d-flex gap-3">
+                                                <small><strong>Quantidade:</strong> @doacao.Quantidade Unidades</small>
+                                                <small><strong>Criada em:</strong>@doacao.DataCriacao</small>
+                                                <small><strong>Expira em:</strong> @doacao.DataExpiracao</small>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex flex-column gap-2">
+                                            <a asp-controller="Doacoes"
+                                               asp-action="Details"
+                                               asp-route-id="@doacao.DoacaoId"
+                                               class="btn btn-outline-secondary btn-sm">
+                                                Detalhes
+                                            </a>
+                                            <a asp-controller="Doacoes"
+                                               asp-action="Delete"
+                                               asp-route-id="@doacao.DoacaoId"
+                                               class="btn btn-outline-danger btn-sm">
+                                                Deletar
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                }
+                            }
+                            else
+                            
+                            {
+                                <div class="text-center py-5 text-muted">
+                                    <i class="bi bi-box-seam fs-1 mb-3 d-block"></i>
+                                    <p class="mb-0">Você não possui doações agendadas.</p>                                
+                                </div>
+                            }
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+

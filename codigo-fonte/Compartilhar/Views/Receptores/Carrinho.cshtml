@@ -1,0 +1,227 @@
+﻿@model IEnumerable<Compartilhar.Models.Doacao>
+
+@{
+    ViewData["Title"] = "Carrinho - Minhas Doações";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/doador.css" />
+}
+
+<style>
+    .produto-card {
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        height: 160px;
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: transform 0.15s ease-in-out;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+        .produto-card:hover {
+            transform: scale(1.02);
+        }
+
+    .produto-imagem {
+        width: 40%;
+        object-fit: cover;
+        height: 100%;
+        background-color: #f3f3f3;
+    }
+
+    .produto-card .card-body {
+        width: 60%;
+        padding: 1rem 1.2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .produto-nome {
+        font-weight: 600;
+        font-size: 1rem;
+        margin-bottom: 4px;
+    }
+
+    .produto-descricao {
+        font-size: 0.9rem;
+        color: #777;
+        margin-bottom: 6px;
+    }
+
+    .produto-status {
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .status-agendada {
+        color: #ffc107;
+    }
+
+    .status-retirada {
+        color: #dc3545;
+    }
+
+    .modal-footer {
+        border-top: none;
+    }
+</style>
+
+<partial name="_HeaderReceptor" />
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-semibold mb-0">Minhas Doações</h3>
+    </div>
+
+    <section class="py-4">
+        <div class="p-4 bg-light rounded-4 shadow-sm">
+
+            @{
+                var doacoesExibir = Model.Where(d => d.Status == Compartilhar.Models.Status.Agendada
+                || d.Status == Compartilhar.Models.Status.Retirada);
+            }
+
+            @if (!doacoesExibir.Any())
+            {
+                <div class="text-center py-5 text-muted">
+                    <i class="bi bi-box-seam fs-1 mb-3 d-block"></i>
+                    <p class="mb-0">Nenhuma doação encontrada.</p>
+                </div>
+            }
+            else
+            {
+                <div class="row g-4">
+
+                    @foreach (var doacao in doacoesExibir)
+                    {
+                        <div class="col-12 col-md-6">
+
+                            <div class="card produto-card" data-bs-toggle="modal" data-bs-target="#modalCarrinho-@doacao.DoacaoId">
+
+                                <img src="@(
+                                     doacao.ImagemDados != null
+                                         ? $"data:{doacao.ImagemTipo};base64,{Convert.ToBase64String(doacao.ImagemDados)}"
+                                         : Url.Content("~/img/placeholder.png")
+                                                                                                                                                                )"
+                                 alt="@doacao.Titulo"
+                                 class="produto-imagem" />
+
+                                <div class="card-body">
+                                    <h6 class="produto-nome mb-1">@doacao.Titulo</h6>
+                                    <p class="produto-descricao mb-2">@doacao.Descricao</p>
+
+                                    <p class="produto-status @(doacao.Status == Compartilhar.Models.Status.Agendada ? "status-agendada" : "status-retirada")">
+                                        @doacao.Status
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- MODAL DETALHES -->
+                            <div class="modal fade" id="modalCarrinho-@doacao.DoacaoId" tabindex="-1" aria-labelledby="modalLabelCarrinho-@doacao.DoacaoId" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered modal-lg">
+                                    <div class="modal-content">
+
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="modalLabelCarrinho-@doacao.DoacaoId">@doacao.Titulo</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+
+                                        <div class="modal-body">
+                                            <div class="row">
+                                                <div class="col-md-5 mb-3 mb-md-0">
+                                                    <img src="@(
+                                                                                                                                                               doacao.ImagemDados != null
+                                                                                                                                                                   ? $"data:{doacao.ImagemTipo};base64,{Convert.ToBase64String(doacao.ImagemDados)}"
+                                                                                                                                                                   : Url.Content("~/img/placeholder.png")
+                                                                                                                                                                                                                                                )"
+                                                     alt="@doacao.Titulo"
+                                                     class="img-fluid rounded"
+                                                     style="width: 100%; height: auto; object-fit: cover;" />
+                                            </div>
+
+                                                <div class="col-md-7">
+                                                    <p><strong>Descrição:</strong> @doacao.Descricao</p>
+                                                    <p><strong>Categoria:</strong> @doacao.Categoria?.Nome</p>
+                                                    <p><strong>Doador:</strong> @doacao.Doador.NomeEstabelecimento</p>
+                                                    <p><strong>Quantidade:</strong> @doacao.Quantidade @doacao.UnidadeMedida</p>
+
+                                            @if (doacao.Validade.HasValue)
+                                                    {
+                                                        <p><strong>Validade:</strong> @doacao.Validade.Value.ToString("dd/MM/yyyy")</p>
+                                                    }
+
+                                                    <p><strong>Retirar até:</strong> @doacao.DataExpiracao.ToString("dd/MM/yyyy")</p>
+
+                                                    <hr />
+
+                                                    <p>
+                                                        <strong>Status:</strong>
+                                                        <span class="@(doacao.Status == Compartilhar.Models.Status.Agendada ? "status-agendada fw-bold" : "status-retirada fw-bold")">
+                                                            @doacao.Status
+                                                        </span>
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            @if (doacao.Status == Compartilhar.Models.Status.Agendada)
+                                            {
+                                                <hr />
+                                                <div class="text-center">
+                                                    <p><strong>Salve seu código para concluir a doação:</strong></p>
+                                                    <h2 id="campoCodigo-@doacao.DoacaoId" style="font-size: 34px; color: #0056b3; font-weight: bold;"></h2>
+                                                    <p class="text-muted mt-2">Informe este código ao doador no momento da retirada.</p>
+                                                </div>
+                                            }
+
+                                        </div>
+
+                                        <div class="modal-footer">
+                                            <button class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+
+                                            @if (doacao.Status == Compartilhar.Models.Status.Agendada)
+                                            {
+                                                <button type="button" class="btn btn-success gerar-codigo" data-id="@doacao.DoacaoId">Gerar Código</button>
+                                            }
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+            }
+
+        </div>
+    </section>
+
+</div>
+
+@section Scripts {
+    <script>
+        $(document).on("click", ".gerar-codigo", function () {
+            var id = $(this).data("id");
+
+            $.ajax({
+                url: '/Receptores/CodigoRetirada/' + id,
+                type: 'GET',
+                success: function (response) {
+                    $("#campoCodigo-" + id).text(response.codigo);
+                    $(".gerar-codigo[data-id='" + id + "']").hide();
+                },
+                error: function (xhr) {
+                    console.log("ERRO AJAX:", xhr.responseText);
+                    alert("Erro ao gerar o código.");
+                }
+            });
+        });
+    </script>
+}

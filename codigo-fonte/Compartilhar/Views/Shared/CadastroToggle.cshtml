@@ -1,0 +1,79 @@
+﻿@{
+    var tipoAtual = ViewData["TipoAtual"]?.ToString() ?? "doador";
+    var isDoador = tipoAtual.ToLower() == "doador";
+}
+
+<style>
+    .cadastro-toggle-wrapper {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+
+    .cadastro-toggle {
+        display: inline-flex;
+        background: var(--cinza-fundo, #f5f5f5);
+        border-radius: 0.75rem;
+        padding: 0.25rem;
+        gap: 0.4rem;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .toggle-btn {
+        padding: 0.45rem 1.1rem;
+        border-radius: 0.5rem;
+        border: none;
+        background: transparent;
+        color: var(--cinza-texto, #666);
+        font-weight: 400;
+        font-size: 0.82rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .toggle-btn:hover {
+        color: var(--preto-titulo, #333);
+    }
+
+    .toggle-btn.active {
+        background: #fff;
+        color: var(--preto-titulo, #333);
+        font-weight: 500;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        cursor: default;
+    }
+
+    .toggle-btn.doador-btn.active {
+        color: var(--verde, #4caf50);
+    }
+
+    .toggle-btn.receptor-btn.active {
+        color: var(--azul, #2196f3);
+    }
+
+    @@media (max-width: 576px) {
+        .toggle-btn {
+            padding: 0.4rem 1rem;
+            font-size: 0.78rem;
+        }
+    }
+</style>
+
+<div class="cadastro-toggle-wrapper">
+    <div class="cadastro-toggle">
+        <a asp-controller="Doadores"
+           asp-action="Create"
+           class="toggle-btn doador-btn @(isDoador ? "active" : "")">
+            Sou Doador
+        </a>
+        <a asp-controller="Receptores"
+           asp-action="Create"
+           class="toggle-btn receptor-btn @(!isDoador ? "active" : "")">
+            Sou Receptor
+        </a>
+    </div>
+</div>

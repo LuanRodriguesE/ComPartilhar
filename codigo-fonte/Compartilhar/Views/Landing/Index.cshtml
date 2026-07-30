@@ -1,0 +1,95 @@
+@{
+    ViewData["Title"] = "Compartilhar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/reset.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&display=swap" rel="stylesheet" />
+
+<header>
+    <div class="menu-botoes">
+        <a class="navbar-brand" asp-area="" asp-controller="Landing" asp-action="Index">Compartilhar</a>
+        <a asp-controller="Doadores" asp-action="Login" class="btn-entrar">Entrar</a>
+        <a asp-controller="Doadores" asp-action="Create" class="btn-doadores">Cadastrar</a>
+    </div>
+</header>
+
+@if (TempData["SucessoExclusao"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show container mt-4" role="alert" style="max-width: 900px;">
+        <strong>Conta Deletada!</strong> @TempData["SucessoExclusao"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<main>
+    <section class="primeira-dobra">
+        <div class="primeira-dobra-bloco">
+            <h1>Conectando <span class="doadores">doadores</span> e <span class="receptores">receptores</span></h1>
+            <div class="primeira-dobra-subtitulo">
+                <a>Uma plataforma que facilita a doação de alimentos e roupas, conectando estabelecimentos e pessoas que querem ajudar com aqueles que precisam.</a>
+            </div>
+            <div class="primeira-dobra-botoes">
+                <a asp-controller="Doadores" asp-action="Create" class="btn-doadores">Sou Doador</a>
+                <a asp-controller="Receptores" asp-action="Create" class="btn-ajuda">Sou Receptor</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="como-funciona">
+        <h1 class="como-funciona-titulo">Como Funciona</h1>
+        <div class="como-funciona-bloco">
+            <div class="card">
+                <img src="~/assets/img/Coracao icon.png" class="icone" />
+                <h1>Doe com Facilidade</h1>
+                <h2>Cadastre suas doações de alimentos e roupas de forma simples e rápida</h2>
+            </div>
+
+            <div class="card">
+                <img src="~/assets/img/People icon.png" class="icone" />
+                <h1>Encontre Ajuda</h1>
+                <h2>Visualize doações disponíveis na sua cidade e agende retiradas</h2>
+            </div>
+
+            <div class="card">
+                <img src="~/assets/img/Local Icon.png" class="icone" />
+                <h1>Pontos de Coleta</h1>
+                <h2>Encontre pontos de coleta próximos a você com geolocalização</h2>
+            </div>
+            <div class="card">
+                <img src="~/assets/img/Clock icon.png" class="icone" />
+                <h1>Agendamento</h1>
+                <h2>Sistema inteligente de agendamento e controle de retiradas</h2>
+            </div>
+        </div>
+    </section>
+
+    <section class="numeros">
+        <div class="numeros-bloco">
+            <div class="numero-separado">
+                <h1 class="doacoes-realizadas">1000+</h1>
+                <h2>Doações Realizadas</h2>
+            </div>
+
+            <div class="numero-separado">
+                <h1 class="familias-ajudadas">500+</h1>
+                <h2>Famílias Ajudadas</h2>
+            </div>
+
+            <div class="numero-separado">
+                <h1 class="pontos-de-coleta">50+</h1>
+                <h2>Pontos de Coleta</h2>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="rodape">
+    <div class="rodape-bloco">
+        <img src="~/assets/img/Coracao icon.png" class="icone" />
+        <p class="frase1">Conectando corações, transformando vidas</p>
+        <p class="frase2">©2024 Compartilhar. Todos os direitos reservados.</p>
+    </div>
+</footer>

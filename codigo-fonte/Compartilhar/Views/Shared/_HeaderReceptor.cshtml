@@ -1,0 +1,133 @@
+﻿<style>
+    .hero-banner {
+        position: relative;
+    }
+
+    .hero-banner::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: rgba(0,0,0,0.4);
+    }
+
+    .logo-img {
+        height: 35px;
+        width: auto;
+        object-fit: contain;
+    }
+
+    .nav-link.dropdown-toggle::after {
+        display: none;
+    }
+    .navbar-nav {
+        display: flex;
+        align-items: center; 
+        gap: 0.5rem; 
+    }
+
+    .navbar-nav .nav-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .navbar-nav .nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-top: 0.25rem;
+        padding-bottom: 0.25rem;
+}
+
+    .navbar-nav .nav-link i {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        vertical-align: middle;
+        position: relative;
+        top: 1px;
+    }
+
+    .location-wrapper {
+        display: inline-flex;
+        align-items: center;
+        position: relative;
+        transition: all 0.9s ease;
+    }
+
+    .icones{
+        color: #7FAB98;
+    }
+
+        .icones:hover{
+            color: green;
+        }
+
+    .location-icon {
+        transition: transform 0.9s ease;
+        transform: translateY(-2px);
+    }
+
+    .location-text {
+        opacity: 0;
+        max-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        margin-left: 6px;
+        transition: all 0.9s ease;
+        line-height: 1.1;
+        vertical-align: middle;
+    }
+
+    .location-wrapper:hover .location-text {
+        opacity: 1;
+        max-width: 1000px;
+    }
+
+
+    .location-wrapper:hover .location-icon {
+        transform: translateX(-auto);
+        color: green;
+    }
+</style>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+    <div class="container d-flex align-items-center justify-content-between">
+
+        <a class="navbar-brand d-flex align-items-center" href="#">
+            <img src="~/img/logomarca-fundo-cinza.png" alt="Logo" class="logo-img">
+        </a>
+
+        <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive"
+                aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarResponsive">
+            <ul class="navbar-nav mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <div class="location-wrapper">
+                        <i class="bi bi-geo-alt-fill fs-5 location-icon icones"></i>
+                        <span class="location-text">@ViewBag.Endereco</span>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" id="userMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person fs-5 icones"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+                        <li><a class="dropdown-item" asp-controller="Receptores" asp-action="Edit">Perfil</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#">Sair</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a asp-controller="Receptores" asp-action="Carrinho" class="nav-link">
+                        <i class="bi bi-basket2 fs-5 icones"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

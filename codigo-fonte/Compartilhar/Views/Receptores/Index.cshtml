@@ -1,0 +1,99 @@
+﻿@using Compartilhar.Models
+@{
+    ViewData["Title"] = "ComPartilhar";
+    var doadores = ViewBag.Doadores as List<Doador> ?? new List<Doador>();
+    var imagensCategoria = new Dictionary<TipoEstabelecimento, string>
+    {
+        { TipoEstabelecimento.Padaria, "padaria.png" },
+        { TipoEstabelecimento.Mercado, "mercado.png" },
+        { TipoEstabelecimento.Restaurante, "restaurante.png" },
+        { TipoEstabelecimento.Roupas, "roupas.png" }
+    };
+}
+
+<style>
+    body {
+        padding-top: 60px;
+    }
+
+    .card:hover {
+        transform: scale(1.03);
+        transition: 0.2s ease;
+    }
+</style>
+
+<partial name="_HeaderReceptor" />
+
+<div class="container mt-4" style="margin-top:60px;">
+    <h4 class="fw-bold mb-3">Conheça as Categorias</h4>
+
+    <!-- Categorias -->
+    <div class="cardCategoria row row-cols-2 row-cols-md-4 g-3 mb-4">
+        @foreach (TipoEstabelecimento tipo in Enum.GetValues(typeof(TipoEstabelecimento)))
+            {
+
+                var imgFile = imagensCategoria[tipo];
+                var displayName = tipo.ToString(); 
+                var corFundo = tipo switch
+            {
+                TipoEstabelecimento.Padaria => "background-color:#F8D3CF;",
+                TipoEstabelecimento.Mercado => "background-color:#C9F2C7;",
+                TipoEstabelecimento.Restaurante => "background-color:#F8E6A0;",
+                TipoEstabelecimento.Roupas => "background-color:#C7D9F2;",
+                _ => "background-color:#EDEDED;"
+            };
+
+            var imgName = tipo.ToString().ToLower();
+            <div class="col">
+                <div class="card shadow-sm border-0 text-center">
+                    <div class="card-body" style="@corFundo border-radius:10px;">
+                          <a asp-controller="Doacoes" asp-action="Filtrar"
+                             asp-route-tipo="@((int)tipo)"
+                               style="text-decoration:none;color:inherit;">
+
+                            <img src="~/img/@imgFile"
+                                 alt="@displayName"
+                                 class="img-fluid mb-2"
+                                 style="height:100px;">
+
+                            <h6 class="fw-semibold">@displayName</h6>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Filtros -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex gap-2">
+            <select class="form-select form-select-sm w-auto">
+                <option selected>Ordenar</option>
+                <option>A-Z</option>
+                <option>Z-A</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Estabelecimentos -->
+    <h5 class="fw-bold mb-3">Estabelecimentos</h5>
+    <div class="row row-cols-1 row-cols-md-2 g-3 mb-4">
+        @foreach (var doador in doadores)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0" style="cursor:pointer;">
+                    <a asp-controller="Doadores" asp-action="Details" asp-route-id="@doador.Id" style="text-decoration:none;color:inherit;">
+                        <div class="card-body d-flex align-items-center gap-3">
+                            <img src="~/images/@(doador.NomeEstabelecimento.ToLower().Replace(' ', '-')).png"
+                                 alt="@doador.NomeEstabelecimento" class="rounded" style="width:60px; height:60px; object-fit:cover;">
+                            <div>
+                                <h6 class="fw-semibold mb-0">@doador.NomeEstabelecimento</h6>
+                                <small class="text-muted">@doador.Descricao</small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,206 @@
+﻿@model IEnumerable<Compartilhar.Models.Avaliacao>
+
+@{
+    ViewData["Title"] = "Avaliações";
+}
+
+<partial name="_HeaderReceptor" />
+
+<div class="pagina-container">
+
+    <h1 class="titulo-pagina">Avaliações</h1>
+
+    <!-- Card principal do doador -->
+    <div class="card-doador">
+        <img src="~/img/banner.jpg" alt="Casa dos Pães" class="imagem-doador" />
+        <div class="info-doador">
+            <h2>Casa dos Pães</h2>
+            <p class="categoria">Padaria</p>
+        </div>
+        <div class="nota-doador">
+            <span class="estrela">★</span>
+            <span class="nota-media">3.9</span>
+            <p class="total-avaliacoes">Total de 23 Avaliações</p>
+        </div>
+    </div>
+
+    <h3 class="subtitulo">Avaliação de Receptores</h3>
+
+    @foreach (var item in Model)
+    {
+        <div class="card-avaliacao">
+            <div class="header-avaliacao">
+                <h4>@item.Receptor.Nome</h4>
+
+                <div class="avaliacao-estrelas">
+                    @{
+                        int estrelasCheias = (int)item.Nota;
+                        for (int i = 1; i <= 5; i++)
+                        {
+                            if (i <= estrelasCheias)
+                            {
+                                <span class="estrela cheia">★</span>
+                            }
+                            else
+                            {
+                                <span class="estrela vazia">★</span>
+                            }
+                        }
+                    }
+                </div>
+
+                <span class="data-avaliacao">@item.DataAvaliacao.ToString("dd/MM/yyyy")</span>
+            </div>
+
+            <p class="comentario">@item.Comentario</p>
+        </div>
+    }
+
+    <div class="acoes">
+        <a asp-action="Create" class="btn-primario">Nova Avaliação</a>
+    </div>
+
+</div>
+
+@section Styles {
+    <style>
+        body {
+            background-color: #ffffff;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .pagina-container {
+            width: 85%;
+            margin: 40px auto;
+        }
+
+        .titulo-pagina {
+            text-align: center;
+            font-weight: 700;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .card-doador {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #e5e5e5;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .imagem-doador {
+            width: 80px;
+            height: 80px;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+
+        .info-doador {
+            flex: 1;
+            margin-left: 15px;
+        }
+
+            .info-doador h2 {
+                margin: 0;
+                font-weight: bold;
+            }
+
+        .categoria {
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        .nota-doador {
+            text-align: center;
+        }
+
+            .nota-doador .estrela {
+                font-size: 2em;
+                color: gold;
+            }
+
+        .nota-media {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+
+        .total-avaliacoes {
+            font-weight: bold;
+            color: #333;
+            margin-top: 5px;
+        }
+
+        .subtitulo {
+            font-weight: bold;
+            margin: 10px 0 15px;
+        }
+
+        .card-avaliacao {
+            background-color: #d9d9d9;
+            border-radius: 10px;
+            padding: 15px 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+        }
+
+        .header-avaliacao {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .header-avaliacao h4 {
+                margin: 0;
+                font-weight: bold;
+            }
+
+        .avaliacao-estrelas {
+            display: flex;
+            gap: 2px;
+        }
+
+        .estrela {
+            font-size: 1.5em;
+            color: #ccc;
+        }
+
+            .estrela.cheia {
+                color: gold;
+            }
+
+        .data-avaliacao {
+            font-size: 0.9em;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .comentario {
+            margin-top: 10px;
+            color: #222;
+        }
+
+        .acoes {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn-primario {
+            background-color: #5ca08e;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+            .btn-primario:hover {
+                background-color: #4b8f7d;
+            }
+    </style>
+}

@@ -1,0 +1,184 @@
+﻿@model Compartilhar.Models.Doacao
+
+@{
+    ViewData["Title"] = "Cadastrar Doação";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/doador.css" />
+}
+
+<style>
+    .hero-banner {
+        position: relative;
+        /* altura pode variar conforme necessidade */
+    }
+
+        .hero-banner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.8); /* sobreposição escura */
+        }
+
+    .nav-pills .nav-link {
+        color: #333;
+        border-radius: 10px;
+        padding: 6px 16px;
+        font-weight: 500;
+    }
+
+        .nav-pills .nav-link.active {
+            background-color: #7FAB98;
+            color: #FFFFFF;
+            border: 1px solid #7FAB98;
+        }
+</style>
+
+<partial name="_HeaderUsuarios" />
+
+<section class="hero-banner text-white d-flex align-items-center" style="background: url('@Url.Content("~/img/banner.jpg")') center /cover no-repeat; height: 250px;">
+</section>
+
+<div class="container mt-5 d-flex justify-content-center">
+    <div class="card shadow-lg p-4" style="width: 70%; border-radius: 15px; border-top:6px solid #7cbda4;">
+        <h2 class="text-center mb-4" style="font-weight:600;">Cadastrar Nova Doação</h2>
+
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <input type="hidden" asp-for="DoadorId" />
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label asp-for="Titulo" class="form-label fw-semibold"></label>
+                    <input asp-for="Titulo" class="form-control" placeholder="Ex: Pães frescos do dia" />
+                    <span asp-validation-for="Titulo" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Quantidade" class="form-label fw-semibold"></label>
+                    <input asp-for="Quantidade" class="form-control" type="number" min="1" placeholder="Ex: 20 unidades" />
+                    <span asp-validation-for="Quantidade" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-12">
+                    <label asp-for="Descricao" class="form-label fw-semibold"></label>
+                    <textarea asp-for="Descricao" class="form-control" rows="3" placeholder="Descreva os itens da doação"></textarea>
+                    <span asp-validation-for="Descricao" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="CategoriaId" class="form-label fw-semibold"></label>
+                    <select asp-for="CategoriaId" class="form-select" asp-items="ViewBag.Categorias" id="categoriaSelect">
+                        <option value="">Selecione a categoria</option>
+                    </select>
+                    <span asp-validation-for="CategoriaId" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="TipoEstabelecimento" class="form-label fw-semibold"></label>
+                    <select asp-for="TipoEstabelecimento" class="form-select" asp-items="ViewBag.TipoEstabelecimento" id="TipoEstabelecimento">
+                        <option value="">Selecione o tipo do estabelecimento</option>
+                    </select>
+                    <span asp-validation-for="TipoEstabelecimento" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="DataExpiracao" class="form-label fw-semibold"></label>
+                    <input asp-for="DataExpiracao" class="form-control" type="date" />
+                    <span asp-validation-for="DataExpiracao" class="text-danger"></span>
+                </div>
+            </div>
+
+            <!-- 🔹 Campos específicos para Roupa -->
+            <div id="roupaCampos" style="display:none; margin-top:20px;">
+                <h5 style="color:#4e8d78;">Informações de Roupa</h5>
+              <div class="row g-4">
+                <div class="col-md-4">
+                    <label asp-for="Tamanho" class="form-label fw-semibold"></label>
+                    <select asp-for="Tamanho" class="form-select" asp-items="Html.GetEnumSelectList(typeof(Compartilhar.Models.Tamanho))">
+                        <option value="">Selecione o tamanho</option>
+                    </select>
+                    <span asp-validation-for="Tamanho" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Genero" class="form-label fw-semibold"></label>
+                    <select asp-for="Genero" class="form-select" asp-items="Html.GetEnumSelectList(typeof(Compartilhar.Models.Genero))">
+                        <option value="">Selecione o gênero</option>
+                    </select>
+                    <span asp-validation-for="Genero" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="FaixaEtaria" class="form-label fw-semibold"></label>
+                    <select asp-for="FaixaEtaria" class="form-select" asp-items="Html.GetEnumSelectList(typeof(Compartilhar.Models.FaixaEtaria))">
+                        <option value="">Selecione a faixa etária</option>
+                    </select>
+                    <span asp-validation-for="FaixaEtaria" class="text-danger"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 🔹 Campos específicos para Alimento -->
+            <div id="alimentoCampos" style="display:none; margin-top:20px;">
+                <h5 style="color:#4e8d78;">Informações de Alimento</h5>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label asp-for="UnidadeMedida" class="form-label fw-semibold"></label>
+                        <select asp-for="UnidadeMedida" class="form-select" asp-items="Html.GetEnumSelectList(typeof(Compartilhar.Models.UnidadeMedida))">
+                            <option value="">Selecione a unidade</option>
+                        </select>
+                        <span asp-validation-for="UnidadeMedida" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Validade" class="form-label fw-semibold"></label>
+                        <input asp-for="Validade" class="form-control" type="date" />
+                        <span asp-validation-for="Validade" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ImagemDados">Imagem da Doação</label>
+                <input type="file" name="ImagemUpload" class="form-control" />
+            </div>
+
+            <div class="mt-4 d-flex justify-content-between">
+                <a asp-controller="Doadores" asp-action="MinhasDoacoes" class="btn btn-outline-secondary px-4 py-2" style="border-radius:10px;">
+                    Cancelar
+                </a>
+                <button type="submit" class="btn px-4 py-2 text-white"
+                        style="background-color:#7cbda4; border-color:#7cbda4; border-radius:10px; transition:0.3s;">
+                    Cadastrar Doação
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Dicionário CategoriaId -> TipoCategoria enviado pelo Controller
+        var tiposCategorias = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.TiposCategorias));
+
+        document.getElementById("categoriaSelect").addEventListener("change", function () {
+            var categoriaId = this.value;
+            var tipoCategoria = tiposCategorias[categoriaId]; // 0 = Genérica, 1 = Alimento, 2 = Roupa
+
+            // Oculta ambos os grupos de campos inicialmente
+            document.getElementById("roupaCampos").style.display = "none";
+            document.getElementById("alimentoCampos").style.display = "none";
+
+            // Exibe os campos com base no tipo da categoria
+            if (tipoCategoria === 2) {
+                document.getElementById("roupaCampos").style.display = "block";
+            } else if (tipoCategoria === 1) {
+                document.getElementById("alimentoCampos").style.display = "block";
+            }
+        });
+    </script>
+}

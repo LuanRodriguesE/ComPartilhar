@@ -1,0 +1,211 @@
+﻿@model IEnumerable<Compartilhar.Models.Doacao>
+
+@{
+    ViewData["Title"] = "Doações por Categoria";
+    var categoriaSelecionada = ViewBag.CategoriaSelecionada;
+    var categorias = ViewBag.TabelaCategorias as List<Compartilhar.Models.Categoria>;
+    var categoriaAtual = categorias?.FirstOrDefault(c => c.CategoriaId == categoriaSelecionada);
+}
+
+<partial name="_HeaderReceptor" />
+
+<style>
+    body {
+        padding-top: 60px;
+    }
+
+    .produto-card {
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        height: 160px;
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: transform 0.15s ease-in-out;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+        .produto-card:hover {
+            transform: scale(1.02);
+        }
+
+    .produto-imagem {
+        width: 40%;
+        object-fit: cover;
+        height: 100%;
+        background-color: #f3f3f3;
+    }
+
+    .produto-card .card-body {
+        width: 60%;
+        padding: 1rem 1.2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .produto-nome {
+        font-weight: 600;
+        font-size: 1rem;
+        margin-bottom: 4px;
+    }
+
+    .produto-descricao {
+        font-size: 0.9rem;
+        color: #777;
+        margin-bottom: 6px;
+    }
+
+    .produto-status {
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .status-ativa {
+        color: #28a745;
+    }
+
+    .status-expirada {
+        color: #dc3545;
+    }
+
+    .status-agendada {
+        color: #ffc107;
+    }
+
+</style>
+
+<div class="container mt-4" style="margin-top:60px;">
+
+    <!-- Cabeçalho -->
+    <h4 class="fw-bold mb-3">
+        @if (categoriaAtual != null)
+        {
+            <span>Doações em <span class="text-success">@categoriaAtual.Nome</span></span>
+        }
+        else
+        {
+            <span>Doações</span>
+        }
+    </h4>
+
+    <!-- Botão de voltar -->
+    <a asp-controller="Receptores" asp-action="Index" class="btn btn-outline-success btn-sm mb-3">
+        ← Voltar
+    </a>
+
+    <!-- Lista de Doações -->
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (var doacao in Model)
+            {
+                <div class="col-12 col-md-6">
+                    <div class="card produto-card" data-bs-toggle="modal" data-bs-target="#modalDoacao-@doacao.DoacaoId">
+                        <img src="@(
+                             doacao.ImagemDados != null
+                                 ? $"data:{doacao.ImagemTipo};base64,{Convert.ToBase64String(doacao.ImagemDados)}"
+                                 : Url.Content("~/img/placeholder.png")  // caso não tenha imagem
+                )"
+                     alt="@doacao.Titulo"
+                     class="produto-imagem" />
+                        <div class="card-body">
+                            <h6 class="produto-nome mb-1">@doacao.Titulo</h6>
+                            <p class="produto-descricao mb-2">@doacao.Descricao</p>
+                            <p class="produto-status mb-0
+                                        @(doacao.Status == Compartilhar.Models.Status.Ativa ? "status-ativa" :
+                                                                 doacao.Status == Compartilhar.Models.Status.Agendada ? "status-agendada" :
+                                                                 "status-expirada")">
+                        @doacao.Status
+                    </p>
+                </div>
+            </div>
+        </div>
+
+                <!-- Modal de Detalhes -->
+                <div class="modal fade" id="modalDoacao-@doacao.DoacaoId" tabindex="-1" aria-labelledby="modalLabel-@doacao.DoacaoId" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="modalLabel-@doacao.DoacaoId">@doacao.Titulo</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row">
+                                                                                 <div class="col-md-5">
+                                                                                     <img src="@(
+                                                                                          doacao.ImagemDados != null
+                                                                                              ? $"data:{doacao.ImagemTipo};base64,{Convert.ToBase64String(doacao.ImagemDados)}"
+                                                                                              : Url.Content("~/img/placeholder.png")
+                )"
+                                         alt="@doacao.Titulo"
+                                         class="img-fluid rounded mb-3" />
+                                </div>
+                                    <div class="col-md-7">
+                                        <p><strong>Descrição:</strong> @doacao.Descricao</p>
+                                        <p><strong>Categoria:</strong> @doacao.Categoria?.Nome</p>
+                                        <p><strong>Quantidade:</strong> @doacao.Quantidade @doacao.UnidadeMedida</p>
+
+                                @if (doacao.Validade.HasValue)
+                                        {
+                                            <p><strong>Validade:</strong> @doacao.Validade.Value.ToString("dd/MM/yyyy")</p>
+                                        }
+
+                                        <p><strong>Expira em:</strong> @doacao.DataExpiracao.ToString("dd/MM/yyyy")</p>
+
+                                        @if (doacao.Tamanho.HasValue)
+                                        {
+                                            <p><strong>Tamanho:</strong> @doacao.Tamanho.Value.ToString()</p>
+                                        }
+
+                                        @if (doacao.Genero.HasValue)
+                                        {
+                                            <p><strong>Gênero:</strong> @doacao.Genero.Value.ToString()</p>
+                                        }
+
+                                        @if (doacao.FaixaEtaria.HasValue)
+                                        {
+                                            <p><strong>Faixa Etária:</strong> @doacao.FaixaEtaria.Value.ToString()</p>
+                                        }
+
+
+                                    <p>
+                                        <strong>Status:</strong>
+                                        <span class="
+                                                    @(doacao.Status == Compartilhar.Models.Status.Ativa ? "text-success" :
+                                                                                                doacao.Status == Compartilhar.Models.Status.Agendada ? "text-warning" :
+                                                                                                "text-danger")">
+                                        @doacao.Status
+                                    </span>
+                                </p>
+
+                                        <p><strong>Doador:</strong> @doacao.Doador.NomeEstabelecimento</p>
+
+                                        <a asp-controller="Doadores"
+                                           asp-action="Details"
+                                           asp-route-id="@doacao.Doador.Id"
+                                           class="btn btn-outline-success btn-sm mt-2">
+                                            Ver Estabelecimento
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                                <a asp-controller="Doacoes" asp-action="Solicitar" asp-route-id="@doacao.DoacaoId" class="btn btn-primary">Solicitar Doação</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info mt-3">
+            Nenhuma doação disponível nesta categoria no momento.
+        </div>
+    }
+</div>

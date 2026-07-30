@@ -1,0 +1,13 @@
+# Build e pastas temporárias
+bin/
+obj/
+
+# Configurações do Visual Studio
+.vs/
+*.user
+*.suo
+
+# Configurações do ambiente
+appsettings.Development.json
+bin/
+obj/

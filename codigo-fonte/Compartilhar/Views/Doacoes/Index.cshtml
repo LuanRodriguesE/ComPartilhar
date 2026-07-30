@@ -1,0 +1,70 @@
+﻿@model IEnumerable<Compartilhar.Models.Doacao>
+
+@{
+    ViewData["Title"] = "Minhas Doações";
+}
+
+<div class="text-center mb-4 p-4" style="background-color:#f2f8f5; border-radius:10px;">
+    <h1 style="color:#4e8d78; font-weight:700;">Minhas Doações</h1>
+</div>
+
+<div class="container mt-4">
+    <div class="mb-3 text-end">
+        <a asp-action="Create" class="btn text-white" style="background-color:#7cbda4; border-radius:10px; padding:10px 20px;">Cadastrar Nova Doação</a>
+    </div>
+
+    <table class="table table-striped table-hover shadow-sm">
+        <thead style="background-color:#7cbda4; color:white;">
+            <tr>
+                <th>Título</th>
+                <th>Categoria</th>
+                <th>Quantidade</th>
+                <th>Data Expiração</th>
+                <th>Status</th>
+                <th>Detalhes Específicos</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Titulo</td>
+                    <td>@item.Categoria?.Nome</td>
+                    <td>@item.Quantidade</td>
+                    <td>@item.DataExpiracao.ToShortDateString()</td>
+                    <td>@item.Status</td>
+
+                    <!-- 🔹 Campo condicional -->
+                    <td>
+                        @if (item.Categoria != null && item.Categoria.Tipo == Compartilhar.Models.TipoCategoria.Roupa)
+                        {
+                            <div>
+                                <strong>Tamanho:</strong> @item.Tamanho <br />
+                                <strong>Gênero:</strong> @item.Genero <br />
+                                <strong>Faixa Etária:</strong> @item.FaixaEtaria
+                            </div>
+                        }
+                        else if (item.Categoria != null && item.Categoria.Tipo == Compartilhar.Models.TipoCategoria.Alimento)
+                        {
+                            <div>
+                                <strong>Unidade:</strong> @item.UnidadeMedida <br />
+                                <strong>Validade:</strong> @(item.Validade.HasValue? item.Validade.Value.ToShortDateString() : "Não informada")
+                            </div>
+                        }
+                        else
+                        {
+                            <span>-</span>
+                        }
+                    </td>
+
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.DoacaoId" class="btn btn-sm btn-secondary">Detalhes</a>
+                        <a asp-action="Edit" asp-route-id="@item.DoacaoId" class="btn btn-sm btn-warning">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@item.DoacaoId" class="btn btn-sm btn-danger">Excluir</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

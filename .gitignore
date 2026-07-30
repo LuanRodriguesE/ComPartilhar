@@ -1,0 +1,30 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+build/
+
+# Copilot and indexing
+CopilotIndexes/
+CodeChunks/
+iFileContextIndex/
+
+# Outros arquivos temporários
+*.log
+*.tmp
+*.cache
+*.DS_Store
+Thumbs.db
+/.vs/slnx.sqlite
+/.vs/slnx.sqlite
+/codigo-fonte/Compartilhar/appsettings.json
